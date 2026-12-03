@@ -5,8 +5,8 @@ import static com.synergy.justtieredgens.Main.MODULE_ID;
 import java.util.List;
 
 import com.devdyna.cakesticklib.api.datagen.LangGenerators;
-import com.devdyna.cakesticklib.api.datagen.LangUtils.TipColors;
-import com.devdyna.cakesticklib.api.utils.StringUtil;
+import com.devdyna.cakesticklib.api.utils.TipColors;
+import com.devdyna.cakesticklib.api.utils.x;
 import com.synergy.justtieredgens.Constants;
 import com.synergy.justtieredgens.init.types.zBlocks;
 import com.synergy.justtieredgens.init.types.zItems;
@@ -23,13 +23,13 @@ public class DataLang extends LanguageProvider implements LangGenerators {
         @Override
         protected void addTranslations() {
 
-                zBlocks.zBlockItem.getEntries().forEach(b -> addBlock(b, named(b)));
-                zItems.zItem.getEntries().forEach(b -> addItem(b, named(b)));
+                zBlocks.zBlockItem.getEntries().forEach(b -> addBlock(b, x.name(b)));
+                zItems.zItem.getEntries().forEach(b -> addItem(b, x.name(b)));
 
                 List.of(zItems.zItem.getEntries(), zBlocks.zBlockItem.getEntries()).forEach(r -> r.forEach(b -> {
 
                         add(MODULE_ID + ".configuration." + b.getId().getPath(),
-                                        named(b));
+                                        x.name(b));
 
                         add(MODULE_ID + ".configuration." + b.getId().getPath() + "_max_fe",
                                         "Max FE energy storage");
@@ -99,7 +99,7 @@ public class DataLang extends LanguageProvider implements LangGenerators {
                                                         : Constants.Suffix.FLUID;
 
                         add(MODULE_ID + ".jei.category." + s,
-                                        StringUtil.formatToDisplay((type.equals(Constants.Prefix.POCKET)
+                                        x.display((type.equals(Constants.Prefix.POCKET)
                                                         ? s
                                                         : s.replace(type, ""))
                                                         .replace(Constants.Suffix.GENERATOR, "")) +
