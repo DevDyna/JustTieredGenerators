@@ -23,13 +23,13 @@ public class DataLang extends LanguageProvider implements LangGenerators {
         @Override
         protected void addTranslations() {
 
-                zBlocks.zBlockItem.getEntries().forEach(b -> addBlock(b, x.name(b)));
-                zItems.zItem.getEntries().forEach(b -> addItem(b, x.name(b)));
+                zBlocks.zBlockItem.getEntries().forEach(b -> addBlock(b, x.display(b)));
+                zItems.zItem.getEntries().forEach(b -> addItem(b, x.display(b)));
 
                 List.of(zItems.zItem.getEntries(), zBlocks.zBlockItem.getEntries()).forEach(r -> r.forEach(b -> {
 
                         add(MODULE_ID + ".configuration." + b.getId().getPath(),
-                                        x.name(b));
+                                        x.display(b));
 
                         add(MODULE_ID + ".configuration." + b.getId().getPath() + "_max_fe",
                                         "Max FE energy storage");
