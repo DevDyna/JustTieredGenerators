@@ -3,6 +3,7 @@ package com.synergy.justtieredgens.datagen.server;
 import java.util.concurrent.CompletableFuture;
 
 import com.direwolf20.justdirethings.setup.Registration;
+import static com.synergy.justtieredgens.Main.MODULE_ID;
 import com.synergy.justtieredgens.api.x;
 import com.synergy.justtieredgens.init.types.zBlocks;
 import com.synergy.justtieredgens.init.types.zItems;
@@ -22,6 +23,13 @@ public class DataRecipe extends RecipeProvider {
 
         @Override
         protected void buildRecipes(RecipeOutput c) {
+
+                zBlocks.zBlockItem.getEntries().forEach(i -> {
+                       ShapelessRecipeBuilder.shapeless (RecipeCategory.MISC, i.get())
+                                        .requires(i.get())
+                                        .unlockedBy(getHasName(i.get()), has(i.get()))
+                                        .save(c,MODULE_ID +x.name(i.get())+"_alt");
+                });
 
                 createPocketGenRecipes(
                                 Registration.Pocket_Generator.get(), zItems.BLAZEGOLD_POCKET_GEN.get(),
