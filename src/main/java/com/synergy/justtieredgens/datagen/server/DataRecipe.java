@@ -29,6 +29,13 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
         @Override
         protected void buildRecipes() {
 
+                zBlocks.zBlockItem.getEntries().forEach(i -> {
+                        shapeless(RecipeCategory.MISC, i.get())
+                                        .requires(i.get())
+                                        .unlockedBy(getHasName(i.get()), has(i.get()))
+                                        .save(output, asRecipeID(i.get()));
+                });
+
                 createPocketGenRecipes(
                                 JDTRegistration.Pocket_Generator.get(), zItems.BLAZEGOLD_POCKET_GEN.get(),
                                 zItems.CELESTIGEM_POCKET_GEN.get(), zItems.ECLIPSE_ALLOY_POCKET_GEN.get());
