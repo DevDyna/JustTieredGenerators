@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "justtieredgens:celestigem_fuel_generator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "justtieredgens:celestigem_fuel_generator"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "justtieredgens:blazegold_coal_generator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "justtieredgens:blazegold_coal_generator"
+  }
+}

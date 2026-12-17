@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "justtieredgens:eclipse_alloy_coal_generator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "justtieredgens:eclipse_alloy_coal_generator"
+  }
+}
