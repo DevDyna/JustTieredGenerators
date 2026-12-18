@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:justtieredgenscelestigem_coal_generator_alt"
+        "recipe": "justtieredgens:clear_nbt/celestigem_coal_generator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:justtieredgenscelestigem_coal_generator_alt"
+      "justtieredgens:clear_nbt/celestigem_coal_generator"
     ]
   }
 }
