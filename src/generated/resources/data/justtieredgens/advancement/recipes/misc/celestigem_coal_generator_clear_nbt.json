@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_eclipse_alloy_coal_generator": {
+    "has_celestigem_coal_generator": {
       "conditions": {
         "items": [
           {
-            "items": "justtieredgens:eclipse_alloy_coal_generator"
+            "items": "justtieredgens:celestigem_coal_generator"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justtieredgens:eclipse_alloy_coal_generator_alt"
+        "recipe": "justtieredgens:celestigem_coal_generator_clear_nbt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_eclipse_alloy_coal_generator"
+      "has_celestigem_coal_generator"
     ]
   ],
   "rewards": {
     "recipes": [
-      "justtieredgens:eclipse_alloy_coal_generator_alt"
+      "justtieredgens:celestigem_coal_generator_clear_nbt"
     ]
   }
 }

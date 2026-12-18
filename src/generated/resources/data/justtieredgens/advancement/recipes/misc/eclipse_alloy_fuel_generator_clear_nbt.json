@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_blazegold_coal_generator": {
+    "has_eclipse_alloy_fuel_generator": {
       "conditions": {
         "items": [
           {
-            "items": "justtieredgens:blazegold_coal_generator"
+            "items": "justtieredgens:eclipse_alloy_fuel_generator"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justtieredgens:blazegold_coal_generator_alt"
+        "recipe": "justtieredgens:eclipse_alloy_fuel_generator_clear_nbt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_blazegold_coal_generator"
+      "has_eclipse_alloy_fuel_generator"
     ]
   ],
   "rewards": {
     "recipes": [
-      "justtieredgens:blazegold_coal_generator_alt"
+      "justtieredgens:eclipse_alloy_fuel_generator_clear_nbt"
     ]
   }
 }
