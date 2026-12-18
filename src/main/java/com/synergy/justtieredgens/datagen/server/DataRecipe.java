@@ -33,7 +33,7 @@ public class DataRecipe extends RecipeProvider implements RecipeGenerators {
                         shapeless(RecipeCategory.MISC, i.get())
                                         .requires(i.get())
                                         .unlockedBy(getHasName(i.get()), has(i.get()))
-                                        .save(output, asRecipeID(i.get()));
+                                        .save(output, MODULE_ID + ":clear_nbt/" + x.name(i.get()));
                 });
 
                 createPocketGenRecipes(

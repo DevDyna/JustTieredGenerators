@@ -17,6 +17,7 @@ import com.direwolf20.justdirethings.common.blocks.resources.CoalBlock_T1;
 import com.direwolf20.justdirethings.common.fluids.basefluids.RefinedFuel;
 import com.direwolf20.justdirethings.common.items.resources.Coal_T1;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
+import com.synergy.justtieredgens.Client;
 import com.synergy.justtieredgens.Config;
 import com.synergy.justtieredgens.compat.jei.categories.fluid_gen.*;
 
@@ -40,6 +41,7 @@ import com.synergy.justtieredgens.init.types.zItems;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
@@ -47,10 +49,14 @@ import mezz.jei.api.registration.IIngredientAliasRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 @JeiPlugin
 public class PluginJEI implements IModPlugin {
@@ -58,6 +64,21 @@ public class PluginJEI implements IModPlugin {
         @Override
         public Identifier getPluginUid() {
                 return x.rl(MODULE_ID, "jei_plugin");
+        }
+
+        @Override
+        public void onRuntimeAvailable(IJeiRuntime runtime) {
+
+                List<RecipeHolder<CraftingRecipe>> list = new ArrayList<>();
+
+                for (var b : zBlocks.zBlockItem.getEntries()) {
+                        var recipe = Client.getRecipeCollector().byKey(
+                                        x.key(Registries.RECIPE, x.rl(MODULE_ID,"clear_nbt/"+ x.name(b.get()))));
+                        if (recipe != null && recipe.value() instanceof CraftingRecipe)
+                                list.add((RecipeHolder<CraftingRecipe>) recipe);
+                }
+
+                runtime.getRecipeManager().hideRecipes(RecipeTypes.CRAFTING, list);
         }
 
         @Override
