@@ -39,15 +39,20 @@ import com.synergy.justtieredgens.init.types.zItems;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 @JeiPlugin
 public class PluginJEI implements IModPlugin {
@@ -55,6 +60,21 @@ public class PluginJEI implements IModPlugin {
         @Override
         public ResourceLocation getPluginUid() {
                 return x.rl(MODULE_ID, "jei_plugin");
+        }
+
+
+        @Override
+         public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
+
+                List<RecipeHolder<CraftingRecipe>> toHide = new ArrayList<>();
+
+                zBlocks.zBlockItem.getEntries().forEach(b -> {
+                                Minecraft.getInstance().level.getRecipeManager()
+                                                .byKey(x.rl(MODULE_ID,"clear_nbt/"+x.name(b.get())))
+                                                .ifPresent(r -> toHide.add((RecipeHolder<CraftingRecipe>) r));
+                });
+
+                jeiRuntime.getRecipeManager().hideRecipes(RecipeTypes.CRAFTING, toHide);
         }
 
         @Override

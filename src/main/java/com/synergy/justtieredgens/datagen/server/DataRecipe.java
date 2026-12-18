@@ -28,7 +28,7 @@ public class DataRecipe extends RecipeProvider {
                        ShapelessRecipeBuilder.shapeless (RecipeCategory.MISC, i.get())
                                         .requires(i.get())
                                         .unlockedBy(getHasName(i.get()), has(i.get()))
-                                        .save(c,MODULE_ID +x.name(i.get())+"_alt");
+                                        .save(c,MODULE_ID +":clear_nbt/"+x.name(i.get()));
                 });
 
                 createPocketGenRecipes(
