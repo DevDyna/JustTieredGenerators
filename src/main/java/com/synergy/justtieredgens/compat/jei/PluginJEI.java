@@ -73,7 +73,7 @@ public class PluginJEI implements IModPlugin {
 
                 for (var b : zBlocks.zBlockItem.getEntries()) {
                         var recipe = Client.getRecipeCollector().byKey(
-                                        x.key(Registries.RECIPE, x.rl(MODULE_ID, x.name(b.get()) + "_clear_nbt")));
+                                        x.key(Registries.RECIPE, x.rl(MODULE_ID,"clear_nbt/"+ x.name(b.get()))));
                         if (recipe != null && recipe.value() instanceof CraftingRecipe)
                                 list.add((RecipeHolder<CraftingRecipe>) recipe);
                 }
